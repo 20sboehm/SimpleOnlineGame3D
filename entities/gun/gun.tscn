@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3 uid="uid://b8ddmpjq2205b"]
+
+[ext_resource type="Material" uid="uid://dnbc0hooail4a" path="res://entities/player/mats/player_color_black.tres" id="1_4fjll"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_r8ywq"]
+size = Vector3(0.1, 0.1, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_vk1bi"]
+size = Vector3(0.1, 0.2, 0.1)
+
+[node name="Gun" type="Node3D"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.087724715, -0.1886458)
+material_override = ExtResource("1_4fjll")
+mesh = SubResource("BoxMesh_r8ywq")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.033175096, -0.0029181093)
+material_override = ExtResource("1_4fjll")
+mesh = SubResource("BoxMesh_vk1bi")
+
+[node name="FirePoint" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -0.436)
