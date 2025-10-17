@@ -1,14 +1,19 @@
-[gd_scene load_steps=5 format=3 uid="uid://dgeds8jfa4ott"]
+[gd_scene load_steps=6 format=3 uid="uid://dgeds8jfa4ott"]
 
 [ext_resource type="Material" uid="uid://66f2xr84d1uq" path="res://entities/player/mats/red.tres" id="1_fo4mp"]
 [ext_resource type="Script" uid="uid://clgufxw5qpi1t" path="res://entities/gun/bullet.gd" id="1_r0g7u"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_s2ahm"]
-radius = 0.2
+radius = 0.1
 
 [sub_resource type="SphereMesh" id="SphereMesh_fo4mp"]
-radius = 0.2
-height = 0.4
+radius = 0.1
+height = 0.2
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_r0g7u"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
 
 [node name="Bullet" type="Area3D"]
 script = ExtResource("1_r0g7u")
@@ -19,3 +24,6 @@ shape = SubResource("SphereShape3D_s2ahm")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 material_override = ExtResource("1_fo4mp")
 mesh = SubResource("SphereMesh_fo4mp")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("SceneReplicationConfig_r0g7u")

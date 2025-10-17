@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://cfw42u1eqoca"]
 
-[ext_resource type="Texture2D" uid="uid://bis4xpf2h7wny" path="res://ui/reticle.png" id="1_rbyyf"]
+[ext_resource type="Texture2D" uid="uid://bis4xpf2h7wny" path="res://ui/hud/reticle.png" id="1_rbyyf"]
 
 [node name="HUD" type="Control"]
 layout_mode = 3

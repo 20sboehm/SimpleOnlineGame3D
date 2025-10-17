@@ -1,9 +1,8 @@
-[gd_scene load_steps=10 format=3 uid="uid://d2uuu58v1jevo"]
+[gd_scene load_steps=9 format=3 uid="uid://d2uuu58v1jevo"]
 
 [ext_resource type="Script" uid="uid://bpvvkarjr0bv3" path="res://game.gd" id="1_e2o6t"]
-[ext_resource type="PackedScene" uid="uid://dgeds8jfa4ott" path="res://entities/gun/bullet.tscn" id="2_7jktm"]
 [ext_resource type="Texture2D" uid="uid://38n8d8bpvvx0" path="res://addons/kenney_prototype_textures/dark/texture_01.png" id="3_feb5d"]
-[ext_resource type="PackedScene" uid="uid://cfw42u1eqoca" path="res://ui/hud.tscn" id="4_fc0e3"]
+[ext_resource type="PackedScene" uid="uid://cfw42u1eqoca" path="res://ui/hud/hud.tscn" id="4_fc0e3"]
 [ext_resource type="PackedScene" uid="uid://bqigcfu52wjh8" path="res://ui/connection_manager.tscn" id="5_7jktm"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_80nbo"]
@@ -23,7 +22,6 @@ albedo_texture = ExtResource("3_feb5d")
 
 [node name="Game" type="Node3D"]
 script = ExtResource("1_e2o6t")
-bullet_scene = ExtResource("2_7jktm")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_feb5d")
@@ -31,12 +29,6 @@ environment = SubResource("Environment_feb5d")
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
 shadow_enabled = true
-
-[node name="CSGBox" type="CSGBox3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.027708054, -0.5380726, -0.008023262)
-material_override = SubResource("StandardMaterial3D_fc0e3")
-use_collision = true
-size = Vector3(25, 1, 25)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
@@ -50,21 +42,26 @@ visible = false
 [node name="PlayerSpawner" type="MultiplayerSpawner" parent="OnlineEntities"]
 spawn_path = NodePath("../..")
 
-[node name="BulletSpawner" type="MultiplayerSpawner" parent="OnlineEntities"]
-spawn_path = NodePath("../..")
+[node name="World" type="Node" parent="."]
 
-[node name="CSGBox3D" type="CSGBox3D" parent="."]
+[node name="CSGBox3D" type="CSGBox3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.738725, 3.2609863, 10.632049)
 size = Vector3(1, 7.5219727, 1.810791)
 
-[node name="CSGBox3D2" type="CSGBox3D" parent="."]
+[node name="CSGBox3D2" type="CSGBox3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.894118, 0.55661774, 10.454209)
 size = Vector3(1, 1.3723145, 1.810791)
 
-[node name="CSGBox3D3" type="CSGBox3D" parent="."]
+[node name="CSGBox3D3" type="CSGBox3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.729316, 0.28651714, -10.675116)
 size = Vector3(5.9746094, 1.3723145, 1.810791)
 
-[node name="CSGBox3D4" type="CSGBox3D" parent="."]
+[node name="CSGBox3D4" type="CSGBox3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.110605, -0.45762634, -9.250634)
 size = Vector3(3.5753174, 1.3723145, 4.714966)
+
+[node name="CSGBox" type="CSGBox3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.027708054, -0.5380726, -0.008023262)
+material_override = SubResource("StandardMaterial3D_fc0e3")
+use_collision = true
+size = Vector3(25, 1, 25)

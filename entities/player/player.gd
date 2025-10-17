@@ -4,7 +4,9 @@ extends CharacterBody3D
 const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
 const SENS_SCALAR = 1000
-var mouse_sens: float = 5.0
+const MAX_HP: int = 100
+
+@export var hp: int
 
 const PLAYER_COLOR_ORANGE = preload("uid://csohdl11y5v2l")
 const PLAYER_COLOR_BLUE = preload("uid://ds1i2m56md1t5")
@@ -29,17 +31,27 @@ func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	body.visible = false
 	camera.current = true
+	hp = MAX_HP
 
 func _input(event) -> void:
 	if not is_multiplayer_authority():
 		return
 	
 	if event.is_action_pressed("fire"):
-		SignalB.fire_weapon.emit(fire_point.global_position, -head.transform.basis.z)
+		var bullet_data = {
+			"position": fire_point.global_position, 
+			"direction": -head.global_transform.basis.z
+		}
+		if multiplayer.is_server():
+			MultiplayerObjects.spawn_bullet(bullet_data)
+		else:
+			MultiplayerObjects.spawn_bullet.rpc_id(1, bullet_data)
+		#MultiplayerSpawners.spawn_bullet.rpc(fire_point.global_position, -head.global_transform.basis.z)
+		#SignalB.fire_weapon.emit(fire_point.global_position, -head.transform.basis.z)
 	
 	if event is InputEventMouseMotion:
-		rotate_y(-event.relative.x * mouse_sens / SENS_SCALAR)
-		head.rotate_x(-event.relative.y * mouse_sens / SENS_SCALAR)
+		rotate_y(-event.relative.x * UserPrefs.mouse_sens / SENS_SCALAR)
+		head.rotate_x(-event.relative.y * UserPrefs.mouse_sens / SENS_SCALAR)
 		head.rotation.x = clamp(head.rotation.x, deg_to_rad(-80.0), deg_to_rad(80.0))
 
 func _physics_process(delta: float) -> void:

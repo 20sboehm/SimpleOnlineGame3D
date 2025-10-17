@@ -1,0 +1,27 @@
+[gd_scene load_steps=3 format=3 uid="uid://dbikewnnkx03o"]
+
+[ext_resource type="Script" uid="uid://bmgam4jdcubao" path="res://ui/player_card/player_card.gd" id="1_v2lng"]
+[ext_resource type="Texture2D" uid="uid://com5tpvdwtcxq" path="res://ui/player_card/user.png" id="2_o31af"]
+
+[node name="PlayerCard" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_v2lng")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 70.0
+offset_top = -6.0
+offset_right = 333.0
+offset_bottom = 85.0
+theme_override_font_sizes/font_size = 50
+text = "TEST"
+
+[node name="User" type="Sprite2D" parent="."]
+position = Vector2(29.250008, 29.25)
+scale = Vector2(0.08984374, 0.08984374)
+texture = ExtResource("2_o31af")

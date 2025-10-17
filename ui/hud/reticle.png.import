@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bis4xpf2h7wny"
-path="res://.godot/imported/reticle.png-b9ceb4fdf1f49f0866a645b496e38e84.ctex"
+path="res://.godot/imported/reticle.png-7b31e64f6d8e7980213cc5f62ca382c7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://ui/reticle.png"
-dest_files=["res://.godot/imported/reticle.png-b9ceb4fdf1f49f0866a645b496e38e84.ctex"]
+source_file="res://ui/hud/reticle.png"
+dest_files=["res://.godot/imported/reticle.png-7b31e64f6d8e7980213cc5f62ca382c7.ctex"]
 
 [params]
 

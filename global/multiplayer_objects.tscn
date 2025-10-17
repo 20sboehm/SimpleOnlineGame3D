@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://2v0si5hfxq3l"]
+
+[ext_resource type="Script" uid="uid://c1d1x7s7mqi2e" path="res://global/multiplayer_objects.gd" id="1_ecvje"]
+
+[node name="MultiplayerObjects" type="Node3D"]
+script = ExtResource("1_ecvje")
+
+[node name="BulletSpawner" type="MultiplayerSpawner" parent="."]
+spawn_path = NodePath("..")
